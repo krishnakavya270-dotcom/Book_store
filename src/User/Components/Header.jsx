@@ -1,9 +1,23 @@
-import React, { useState } from 'react'
-import { FaBars, FaFacebook, FaInstagram, FaTwitter, FaUser, FaWhatsapp } from 'react-icons/fa'
+import React, { useEffect, useState } from 'react'
+import { FaBars, FaFacebook, FaInstagram, FaPowerOff, FaTwitter, FaUser, FaWhatsapp } from 'react-icons/fa'
+import { FaGear } from 'react-icons/fa6'
 import { Link } from 'react-router-dom'
 
 function Header() {
     const [toggle,setToggle] = useState(false)
+    const [dp,setDp] = useState("")
+    const [token,setToken] = useState("")
+    const [dropDown,setDropdown] = useState(false)
+    const [userId,setUserId] = useState("")
+    useEffect(()=>{
+        if(sessionStorage.getItem("token") && sessionStorage.getItem("users")){
+            const userToken = sessionStorage.getItem("token")
+            const user = JSON.parse(sessionStorage.getItem("users"))
+            setDp(user.picture)
+            setToken(userToken)
+            setUserId(user?._id)
+        }
+    },[token])
     return (
         <>
             <div  className='grid grid-cols-3 p-3 bg-[#E8DCC8] text-[#3B2923]'>
@@ -19,14 +33,48 @@ function Header() {
                     <FaTwitter />
                     <FaFacebook />
                     <FaWhatsapp />
+                   {!token ?  
                     <Link to={'/login'} className='flex justify-center items-center ms-5 border rounded px-3 py-2 hover:bg-black hover:text-white'><FaUser className='me-1' /> Login </Link>
+                :
+                <div>
+                    {/* profile */}
+                    <button onClick={()=>setDropdown(!dropDown)} className='shadow-sm rounded hover:bg-gray-100 ms-1 p-1'>
+                        <img width={'40px'} height={'40px'} style={{borderRadius:'50%'}} src={dp==""?"https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png":dp }alt="profile" />
+                    </button>
+                    {/* dropdown */}
+                   { dropDown &&
+                    <div className='bg-white absolute right-0 z-10 w-40 p-2 shadow rounded mt-2 ring-1 ring-black/9'>
+                        {/* link */}
+                        <Link to={`/profile/${userId}`} className='flex items-center text-gray-600 text-sm px-3 py-2'><FaGear className='me-1'/>Profile</Link>
+                        {/* logout */}
+                        <button className='flex items-center text-gray-600 text-sm px-3 py-2'><FaPowerOff className='me-1'/>LogOut</button>
+                    </div>}
+                </div>
+                }
                 </div>
             </div>
             <nav className='bg-black w-full text-white md:flex justify-center items-center p-3'>
 
                 <div className='flex justify-between items-center text-2xl md:hidden'>
                     <button onClick={()=>setToggle(!toggle)}><FaBars /></button>
+                    {!token ?  
                     <Link to={'/login'} className='flex justify-center items-center ms-5 border rounded px-3 py-2 hover:bg-black hover:text-white'><FaUser className='me-1' /> Login </Link>
+                :
+                <div>
+                    {/* profile */}
+                    <button onClick={()=>setDropdown(!dropDown)} className='shadow-sm rounded hover:bg-gray-100 ms-1 p-1'>
+                        <img width={'40px'} height={'40px'} style={{borderRadius:'50%'}} src={dp==""?"https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png":dp }alt="profile" />
+                    </button>
+                    {/* dropdown */}
+                   { dropDown &&
+                    <div className='bg-white absolute right-0 z-10 w-40 p-2 shadow rounded mt-2 ring-1 ring-black/9'>
+                        {/* link */}
+                        <Link to={`/profile/${userId}`} className='flex items-center text-gray-600 text-sm px-3 py-2'><FaGear className='me-1'/>Profile</Link>
+                        {/* logout */}
+                        <button className='flex items-center text-gray-600 text-sm px-3 py-2'><FaPowerOff className='me-1'/>LogOut</button>
+                    </div>}
+                </div>
+                }
 
                 </div>
                 <ul className={toggle? 'flex flex-col':'md:flex hidden'}>
