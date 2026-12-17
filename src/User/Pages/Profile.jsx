@@ -17,7 +17,7 @@ function Profile() {
           if(sessionStorage.getItem("token") && sessionStorage.getItem("users")){
               const user = JSON.parse(sessionStorage.getItem("users"))
               setDp(user?.picture)
-              setUsername(user?.userName)
+              setUsername(user?.username)
               setBio(user?.bio)
           }
       },[])
