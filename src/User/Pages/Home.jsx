@@ -1,10 +1,27 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Header from '../Components/Header'
 import Footer from '../../Components/Footer'
 import { FaSearch } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
+import { getHomePageBookAPI } from '../../services/allAPI'
 
 function Home() {
+
+  const [homeBooks,setHomeBooks] = useState([])
+  console.log(homeBooks);
+
+  useEffect(()=>{
+    getHomePageBooks()
+  },[])
+
+
+  const getHomePageBooks = async () =>{
+    const result = await getHomePageBookAPI()
+    if(result.status==200){
+      setHomeBooks(result.data)
+    }
+  }
+
   return (
     <>
       <Header />
@@ -25,14 +42,22 @@ function Home() {
         <h1 className='text-3xl font-bold'>NEW ARRIVALS</h1>
         <h1 className='text-4xl my-2'>Explore Our Latest Collection</h1>
         <div className='md:grid grid-cols-4 w-full my-10'>
-          <div className='shadow rounded p-3 m-4 md:my:0'>
-            <img width={'100%'} height={'300px'} src="https://tse2.mm.bing.net/th/id/OIP.JYkV2S6z_qLRzO44DW7q7AHaLG?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="book" />
+          {/* //duplicate  */}
+         {
+          homeBooks.length>0 ?
+          homeBooks?.map(book=>(
+             <div className='shadow rounded p-3 m-4 md:my:0'>
+            <img width={'100%'} height={'300px'} src={book?.imageUrl} alt="book" />
             <div className='flex flex-col justify-center items-center mt-4'>
-              <h2 className='text-blue-700 font-bold text-xl'>Author</h2>
-              <h3 className='text-lg font-bold'>Title</h3>
-              <p className='font-bold text-red-500'>$325</p>
+              <h2 className='text-blue-700 font-bold text-xl'>{book?.author}</h2>
+              <h3 className='text-lg font-bold'> {book?.title} </h3>
+              <p className='font-bold text-red-500'> $ {book?.discountprice} </p>
             </div>
           </div>
+          ))
+          :
+          <p className='font-bold text-center my-3'>Loading...</p>
+         }
         </div>
 
         <div>

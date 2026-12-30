@@ -6,6 +6,8 @@ import Edit from '../Components/Edit'
 import UploadBooks from '../Components/UploadBooks'
 import UploadStatus from '../Components/UploadStatus'
 import PurchaseHistory from '../Components/PurchaseHistory'
+import axiosInstance from '../../API/axiosInstance'
+
 
 function Profile() {
   const [currentTab,setCurrentTab] = useState(1)
@@ -31,7 +33,7 @@ function Profile() {
       <div className='bg-black' style={{ height: '200px' }}>
       </div>
       <div style={{ height: '230px', width: '230px', borderRadius: '50%', marginLeft: '75px', marginTop: '-110px' }} className='bg-white p-3'>
-        <img style={{ height: '210px', width: '210px', borderRadius: '50%' }}  src={dp==""?"https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png":dp } alt="" />
+        <img style={{ height: '210px', width: '210px', borderRadius: '50%' }}  src={dp==""?"https://tse2.mm.bing.net/th/id/OIP.U0lavRZhl9Y5-e_-UiptAwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3":dp.startsWith("https://lh3.googleusercontent.com")?dp:`${axiosInstance.defaults.baseURL}/uploads/${dp}` } alt="" />
       </div>
 
       <div className='flex justify-between px-20 mt-5'>

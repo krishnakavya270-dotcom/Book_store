@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { FaBars, FaFacebook, FaInstagram, FaPowerOff, FaTwitter, FaUser, FaWhatsapp } from 'react-icons/fa'
 import { FaGear } from 'react-icons/fa6'
 import { Link } from 'react-router-dom'
+import axiosInstance from '../../API/axiosInstance'
 
 function Header() {
     const [toggle,setToggle] = useState(false)
@@ -38,9 +39,15 @@ function Header() {
                 :
                 <div>
                     {/* profile */}
-                    <button onClick={()=>setDropdown(!dropDown)} className='shadow-sm rounded hover:bg-gray-100 ms-1 p-1'>
-                        <img width={'40px'} height={'40px'} style={{borderRadius:'50%'}} src={dp==""?"https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png":dp }alt="profile" />
-                    </button>
+                    <button onClick={() => setDropdown(!dropDown)} className='shadow-sm rounded hover:bg-gray-100 ms-1 p-1'>
+    <img
+        width={'40px'}
+        height={'40px'}
+        style={{ borderRadius: '50%' }}
+        src={dp === "" ? "https://static.vecteezy.com/system/resources/thumbnails/036/594/092/small_2x/man-empty-avatar-photo-placeholder-for-social-networks-resumes-forums-and-dating-sites-male-and-female-no-photo-images-for-unfilled-user-profile-free-vector.jpg" : dp.startsWith("https://lh3.googleusercontent.com") ? dp : `${axiosInstance.defaults.baseURL}/uploads/${dp}`}
+        alt="profile icon"
+    />
+</button>
                     {/* dropdown */}
                    { dropDown &&
                     <div className='bg-white absolute right-0 z-10 w-40 p-2 shadow rounded mt-2 ring-1 ring-black/9'>
@@ -63,7 +70,7 @@ function Header() {
                 <div>
                     {/* profile */}
                     <button onClick={()=>setDropdown(!dropDown)} className='shadow-sm rounded hover:bg-gray-100 ms-1 p-1'>
-                        <img width={'40px'} height={'40px'} style={{borderRadius:'50%'}} src={dp==""?"https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png":dp }alt="profile" />
+                        <img width={'40px'} height={'40px'} style={{borderRadius:'50%'}} src={dp==""?"https://tse2.mm.bing.net/th/id/OIP.U0lavRZhl9Y5-e_-UiptAwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3":dp}alt="profile" />
                     </button>
                     {/* dropdown */}
                    { dropDown &&
